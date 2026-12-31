@@ -40,6 +40,12 @@ Detail lengkap (mode device, batas non-root, alur Gadget):
 [`frida-mcp-termux/README.md`](frida-mcp-termux/README.md) dan
 [`frida-mcp-termux/docs/GADGET-ROOT.md`](frida-mcp-termux/docs/GADGET-ROOT.md).
 
+### ssh-access (aksesori)
+
+Jembatan klien Termux untuk rute `/ssh` gateway `manus`
+(SSH-over-WebSocket): [`ssh-access/`](ssh-access/)
+(`ws_bridge.py` stdlib-only sebagai alternatif `websocat`).
+
 ## Konvensi paket baru
 
 Supaya repo ini tetap rapi seiring bertambahnya paket khusus Termux:

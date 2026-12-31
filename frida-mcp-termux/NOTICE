@@ -1,0 +1,39 @@
+frida-mcp-termux — NOTICE & atribusi pihak ketiga
+====================================================
+
+Kode MCP server dan installer dalam paket ini ditulis untuk proyek ini
+(berlisensi MIT, lihat LICENSE). Komponen pihak ketiga yang DIPAKAI
+paket ini (tidak disalin ke repo):
+
+1) Frida — dynamic instrumentation toolkit (https://frida.re)
+   - Binding Python: paket Termux resmi `frida-python`
+     (repo termux/termux-packages, root-packages/frida), yang membundel
+     binding hasil build frida-core untuk Android. Lisensi Frida adalah
+     wxWindows Library Licence (lihat https://github.com/frida/frida).
+   - Server & Gadget: binary release resmi dari repo frida/frida
+     (frida-server-<version>-android-arm64.xz /
+      frida-gadget-<version>-android-arm64.so.xz), diunduh installer
+     pada versi yang sama dengan binding terpasang dan diverifikasi
+     checksum-nya terhadap metadata release bila tersedia.
+   - Workaround patchelf di installer mengikuti laporan publik
+     termux/termux-packages#29101 (kontributor ferrumclaudepilgrim):
+     _frida.abi3.so tidak membawa libpython di DT_NEEDED sehingga
+     dlopen gagal di Bionic dengan _Py_NoneStruct.
+
+2) MCP Python SDK (`mcp`, modul FastMCP) dan dependensinya
+   (pydantic, pydantic-core, starlette, httpx, uvicorn, ...)
+   - Diunduh dari PyPI melalui uv pada versi ter-pin
+     (mcp[cli]==1.30.0, pydantic==2.13.5, pydantic-core==2.46.5).
+   - pydantic-core Android wheel yang dipakai ulang berasal dari paket
+     saudara fastmcp-collab-termux/dist/ di repo termux-binary yang sama
+     (wheel hasil CI bd-loser/colab-mcp-termux dari sdist pydantic-core
+     berlisensi MIT — lihat NOTICE paket saudara tsb).
+
+3) Pola installer (rantai wheel Android: lokal -> repo ini -> release CI
+   -> extra-index -> build maturin, manifest uninstall, profil Cargo
+   thin-LTO) mengembangkan pola dari proyek saudara
+   fastmcp-collab-termux di repo yang sama.
+
+Tidak ada wheel/binary Frida pihak ketiga yang tidak resmi disalin ke
+repo ini; jalur yang didukung adalah paket resmi Termux dan release
+resmi Frida di atas.

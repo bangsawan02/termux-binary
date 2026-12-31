@@ -1,0 +1,11 @@
+# Stack MCP untuk frida-mcp-termux — versi TER-PIN.
+#
+# CATATAN: paket `frida` TIDAK ada di sini dan tidak boleh dipasang via pip
+# di Termux (PyPI tidak menyediakan wheel Android; binding resmi datang
+# dari `pkg install frida-python`). File ini hanya mendokumentasikan
+# dependensi pip yang dipasang installer lewat uv:
+#
+#     bash install-termux.sh
+mcp[cli]==1.30.0
+pydantic==2.13.5
+pydantic-core==2.46.5

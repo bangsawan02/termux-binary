@@ -1,0 +1,10 @@
+# Artefak uji/build lokal — binary hasil unduhan installer hidup di
+# ~/.local/share/frida-mcp-termux, BUKAN di repo ini.
+__pycache__/
+*.pyc
+.venv/
+dist/*.whl
+dist/*.xz
+dist/frida-server
+dist/libfrida-gadget.so
+*.bak

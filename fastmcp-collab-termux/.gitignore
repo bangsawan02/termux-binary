@@ -1,0 +1,13 @@
+# Artefak uji & build lokal — jangan pernah ter-commit ke repo/ZIP rilis
+__pycache__/
+*.pyc
+.venv/
+dist/
+*.whl
+out/
+# Data sesi/token Colab tidak boleh masuk proyek (tersimpan di ~/.config/colab-exec)
+session.json
+token.json
+events.log
+env_snapshot.txt
+watch.json

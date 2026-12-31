@@ -1,0 +1,82 @@
+fastmcp-collab-termux — NOTICE & atribusi pihak ketiga
+=====================================================
+
+Proyek ini adalah paket build/installer Termux di sekitar server MCP
+upstream. Komponennya:
+
+1) mcp-server-colab-exec (server FastMCP yang sebenarnya)
+   - Paket PyPI: mcp-server-colab-exec 0.1.0, oleh Paritosh Dwivedi
+     (pdwi2020/mcp-server-colab-exec). BUKAN kode proyek ini — diunduh
+     dari PyPI saat install-termux.sh berjalan, sesuai lisensi paket itu.
+   - Mengimpor FastMCP dari `mcp.server.fastmcp` (mcp SDK 1.x). Karena
+     mcp 2.x menghapus modul itu, versi mcp di-pin ke 1.30.0.
+
+2) Adaptasi dari bd-loser/colab-mcp-termux (MIT, Copyright (c) 2026 bd-loser)
+   File berikut diadaptasi dari repo tersebut di bawah lisensi MIT —
+   teks lisensi lengkap bd-loser disertakan di bagian bawah file ini:
+     - scripts/colab_persistent.py   (launcher kernel persisten, 26 tool terukur)
+     - scripts/colab_cli_bionic.py   (CLI colab-cli)
+     - scripts/colab-cli             (wrapper CLI)
+     - scripts/colab-auth.sh         (alur OAuth loopback untuk Android)
+     - scripts/verify.sh             (uji alokasi GPU; ditambah preflight)
+     - tests/test_colab_persistent.py (mock test launcher persisten)
+     - docs/TOOLS.md, docs/ARCHITECTURE.md,
+       docs/BUILD-FROM-SOURCE.md, docs/TROUBLESHOOTING.md (ringkasan adaptasi)
+     - .github/workflows/termux-wheels.yml (CI build wheel Termux; nama
+       script installer disesuaikan)
+     - Pola umum install.sh repo itu (manifest uninstall, verifikasi
+       checksum wheel, profil Cargo thin-LTO) dipakai ulang dan
+       dikembangkan di install-termux.sh / uninstall-termux.sh proyek ini:
+       versi di-pin eksplisit (tidak lagi mengambil "latest" dari PyPI),
+       ditambah cabang extra-index Android sebelum fallback build source,
+       dan launcher CLI ikut terpasang.
+
+   Ditulis baru untuk proyek ini:
+     - scripts/colab_mcp_dns.py  (patch DNS IPv4 + DoH)
+     - scripts/check_local.py    (smoke test protokol MCP tanpa GPU/auth)
+     - tests/test_dns_patch.py
+     - install-termux.sh, uninstall-termux.sh (sebagai file utuh proyek ini)
+
+3) Wheel Android prebuilt yang terbundel di ZIP distribusi ini
+   - File: dist/pydantic_core-2.46.5-cp314-cp314-android_24_arm64_v8a.whl
+     (SHA-256 02caf3f590f8837e1b54a2e9d428d637c5744eb687cd97e1fe80db36980aec07,
+     lihat dist/checksums.txt)
+   - Dibangun oleh CI repo bd-loser/colab-mcp-termux (release v0.1.0) di
+     dalam container Termux resmi dari sdist pydantic-core 2.46.5
+     (proyek pydantic-core, berlisensi MIT — teks lisensinya ada di dalam
+     wheel pada pydantic_core-2.46.5.dist-info/licenses/LICENSE).
+     Didistribusikan ulang di sini di bawah lisensi MIT tersebut dan
+     lisensi MIT bd-loser di bawah. Wheel ini hanya untuk CPython 3.14
+     aarch64/Android (tag android_24_arm64_v8a).
+
+4) Google Colab
+   Server upstream menggerakkan Google Colab melalui API internal tidak
+   resmi memakai klien OAuth ekstensi VS Code Colab. Dapat dibatasi,
+   diblokir, atau diubah Google kapan saja dan mungkin tunduk pada
+   Ketentuan Layanan Colab. Kuota GPU tier gratis terbatas; menahan
+   runtime adalah setara membuka notebook di browser. Gunakan dengan
+   tanggung jawab sendiri. Proyek ini tidak membundel kredensial Google.
+
+--- Lisensi bd-loser/colab-mcp-termux (MIT) ---
+
+MIT License
+
+Copyright (c) 2026 bd-loser
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

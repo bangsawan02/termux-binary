@@ -1,0 +1,17 @@
+# Dependensi inti fastmcp-collab-termux — versi TER-PIN.
+#
+# File ini referensi/dokumentasi. Di Termux JANGAN langsung
+# `pip install -r requirements-termux.txt`: pydantic-core tidak punya
+# wheel Android di PyPI dan pip Termux tidak bisa mengompilasinya.
+# Gunakan installer yang mengurus wheel Android / build maturin:
+#
+#     bash install-termux.sh
+#
+# Alasan pin:
+#   mcp 2.x menghapus FastMCP (server upstream crash) -> kunci di 1.30.0
+#   pydantic 2.13.5 mewajibkan pydantic-core==2.46.5 (kombinasi yang
+#   wheel Android cp314-nya tersedia di release CI repo acuan)
+mcp-server-colab-exec==0.1.0
+mcp[cli]==1.30.0
+pydantic==2.13.5
+pydantic-core==2.46.5
